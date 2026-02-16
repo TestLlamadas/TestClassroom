@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Nivel 0 – Aprende a Llamar Profesionalmente</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #eef2f7, #d9e4f5);
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+h1 {
+    text-align: center;
+    color: #1a3c6e;
+}
+
+.subtitle {
+    text-align: center;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+.question {
+    margin-bottom: 20px;
+}
+
+.question p {
+    font-weight: bold;
+}
+
+button {
+    background: #1a73e8;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px 5px;
+}
+
+button:hover {
+    background: #0d47a1;
+}
+
+.result {
+    margin-top: 25px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #f1f8ff;
+    font-size: 18px;
+    text-align: center;
+}
+
+.hidden {
+    display: none;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Test Nivel 0</h1>
+<div class="subtitle">Evaluación inicial de llamadas profesionales</div>
+
+<div class="input-group">
+<label>Nombre del alumno:</label>
+<input type="text" id="studentName" placeholder="Escribe tu nombre aquí">
+</div>
+
+<form id="quizForm">
+
+<div class="question">
+<p>1. Antes de iniciar una llamada profesional, lo primero que debes hacer es:</p>
+<label><input type="radio" name="q1" value="0"> Ir directo al tema principal</label><br>
+<label><input type="radio" name="q1" value="1"> Presentarte y saludar</label><br>
+<label><input type="radio" name="q1" value="0"> Preguntar cuánto tiempo tiene la otra persona</label>
+</div>
+
+<div class="question">
+<p>2. Si la persona no responde, lo mejor es:</p>
+<label><input type="radio" name="q2" value="0"> Colgar sin dejar rastro</label><br>
+<label><input type="radio" name="q2" value="1"> Dejar un mensaje breve y claro</label><br>
+<label><input type="radio" name="q2" value="0"> Llamar repetidamente hasta que conteste</label>
+</div>
+
+<div class="question">
+<p>3. ¿Cuál de estas frases es más adecuada para comenzar una llamada?</p>
+<label><input type="radio" name="q3" value="0"> ¿Quién habla?</label><br>
+<label><input type="radio" name="q3" value="1"> Hola, soy [tu nombre] de [empresa]</label><br>
+<label><input type="radio" name="q3" value="0"> ¿Está ocupado?</label>
+</div>
+
+<div class="question">
+<p>4. Durante una llamada, si no entiendes algo:</p>
+<label><input type="radio" name="q4" value="0"> Fingir que entendiste</label><br>
+<label><input type="radio" name="q4" value="0"> Interrumpir sin pedir disculpas</label><br>
+<label><input type="radio" name="q4" value="1"> Pedir amablemente que repitan</label>
+</div>
+
+<div class="question">
+<p>5. El tono de voz debe ser:</p>
+<label><input type="radio" name="q5" value="1"> Neutral y educado</label><br>
+<label><input type="radio" name="q5" value="0"> Rápido y directo</label><br>
+<label><input type="radio" name="q5" value="0"> Muy coloquial</label>
+</div>
+
+<div style="text-align:center;">
+<button type="button" onclick="checkAnswers()">Enviar test</button>
+<button type="button" onclick="resetTest()">Repetir</button>
+</div>
+
+</form>
+
+<div id="result" class="result hidden"></div>
+
+<div class="footer">
+Programa de formación en llamadas profesionales
+</div>
+
+</div>
+
+<script>
+function checkAnswers() {
+
+let name = document.getElementById("studentName").value;
+
+if(name.trim() === "") {
+alert("Por favor, escribe tu nombre");
+return;
+}
+
+let form = document.forms["quizForm"];
+let score = 0;
+let total = 5;
+
+for(let i=1;i<=total;i++) {
+let answer = form["q"+i].value;
+score += parseInt(answer || 0);
+}
+
+let message = "";
+
+if(score === 5)
+message = "Excelente. Estás preparado para el siguiente nivel.";
+else if(score >= 3)
+message = "Buen trabajo. Puedes mejorar algunos aspectos.";
+else
+message = "Necesitas reforzar la base. Revisa el módulo inicial.";
+
+let resultBox = document.getElementById("result");
+
+resultBox.innerHTML =
+"<strong>Alumno:</strong> " + name + "<br>" +
+"<strong>Puntuación:</strong> " + score + " / " + total + "<br>" +
+message;
+
+resultBox.classList.remove("hidden");
+}
+
+function resetTest() {
+document.getElementById("quizForm").reset();
+document.getElementById("result").classList.add("hidden");
+document.getElementById("studentName").value = "";
+}
+</script>
+
+</body>
+</html>
